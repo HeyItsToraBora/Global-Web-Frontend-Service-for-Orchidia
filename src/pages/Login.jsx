@@ -33,16 +33,13 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      <form className="card login-card" onSubmit={submit}>
-        <button type="button" className="link lang" onClick={toggle}>
-          {t.language}
-        </button>
-        <div className="brand">
-          <span className="brand-mark">✿</span>
-          <div>
-            <h1>{t.appName}</h1>
-            <p className="muted">{t.adminPortal}</p>
-          </div>
+      <button type="button" className="link lang" onClick={toggle}>
+        {t.language}
+      </button>
+      <form className="login-card" onSubmit={submit}>
+        <div className="wordmark wordmark-large">
+          <span className="wordmark-name">{t.appName}</span>
+          <span className="wordmark-sub">{t.adminPortal}</span>
         </div>
         <label>
           {t.username}
@@ -57,6 +54,7 @@ export default function Login() {
           {busy ? t.signingIn : t.signIn}
         </button>
       </form>
+      <div className="horizon" aria-hidden="true" />
     </div>
   )
 }

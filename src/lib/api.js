@@ -111,3 +111,47 @@ export async function logout() {
   setSession(null)
   if (s) await raw('POST', '/auth/logout', { refresh_token: s.refresh_token }).catch(() => {})
 }
+
+// Fetches a file (CSV, document) with the session token and returns a Blob.
+export async function apiBlob(path) {
+  const go = (token) => fetch(API_URL + path, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+  let res = await go(session?.access_token)
+  if (res.status === 401 && session) {
+    const s = await refreshSession()
+    if (s) res = await go(s.access_token)
+  }
+  if (!res.ok) throw new ApiError(res.status, 'unknown', res.statusText)
+  return res.blob()
+}
+
+// Uploads a file as multipart form data.
+export async function apiUpload(path, file) {
+  const send = (token) => {
+    const body = new FormData()
+    body.append('file', file)
+    return fetch(API_URL + path, { method: 'POST', body, headers: token ? { Authorization: `Bearer ${token}` } : {} })
+  }
+  let res = await send(session?.access_token)
+  if (res.status === 401 && session) {
+    const s = await refreshSession()
+    if (s) res = await send(s.access_token)
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new ApiError(res.status, data.error?.code ?? 'unknown', data.error?.message ?? res.statusText)
+  return data
+}
+
+export async function download(path, fileName) {
+  const blob = await apiBlob(path)
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+
+export async function openFile(path) {
+  const blob = await apiBlob(path)
+  window.open(URL.createObjectURL(blob), '_blank', 'noopener')
+}

@@ -102,11 +102,11 @@ export default function UnitDetailPage() {
   return (
     <>
       <Link to="/units" className="small">
-        ← {t.back}
+        {t.back}
       </Link>
       <div className="page-head">
         <h1>
-          {t.unitCode} <span dir="ltr">{unit.code}</span>
+          {t.unitWord} <span dir="ltr">{unit.code}</span>
         </h1>
         {canWrite && !edit && (
           <button

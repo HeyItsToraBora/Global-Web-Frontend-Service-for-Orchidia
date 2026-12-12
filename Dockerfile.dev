@@ -1,0 +1,9 @@
+# Local preview of the admin portal (Vite dev server). Used by the root docker-compose.yml.
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+ENV VITE_API_URL=http://localhost:8080/api/v1
+EXPOSE 5173
+CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "5173", "--strictPort"]

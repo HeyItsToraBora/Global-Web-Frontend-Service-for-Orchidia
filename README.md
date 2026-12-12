@@ -18,7 +18,7 @@ You sign in with a staff account. Create the first one on the backend with `orch
 | --- | --- |
 | `super_admin` | Everything, including Staff and editing Settings |
 | `admin` | Units, people and cars (add, edit, remove); read-only Settings |
-| `accountant` | Read-only Units, Residents and Settings |
+| `accountant` | Read-only Units, Residents, access and Settings; records cash and bank payments; reports |
 | `guard` | Not allowed here; guards use the mobile app |
 
 ## Layout
@@ -28,7 +28,9 @@ src/lib/api.js       fetch wrapper, session storage, one-at-a-time token refresh
 src/lib/auth.jsx     session context
 src/lib/i18n.jsx     Arabic/English strings, RTL switch
 src/components/      Layout (sidebar shell)
-src/pages/           Login, Dashboard, Units, UnitDetail, Residents, Settings, Staff
+src/pages/           Login, Dashboard, Units, UnitDetail, Residents, Access (gate log, inside now,
+                     tenants, invitations), Payments, Receipt, Maintenance, Reports, Settings, Staff,
+                     GuestPass (public /g/<token>), TestCheckout (development only)
 ```
 
 Money settings (`*_piasters`) are edited in EGP and sent to the API in piasters.
